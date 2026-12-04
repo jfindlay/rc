@@ -29,6 +29,11 @@ Plug 'tpope/vim-markdown'
 
 " also enables filetype plugin/indent and syntax
 call plug#end()
+
+" install plugins that are missing, e.g. when plug.vim exists but ~/.vim/plugged does not
+if !empty(filter(copy(g:plugs), '!isdirectory(v:val.dir)'))
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
 " ----------------------------------------------------------
 
 " python docstring folding ---------------------------------
